@@ -1,0 +1,15 @@
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, purple, black);
+    color: white;
+    text-align: center;
+}
+
+button {
+    padding: 15px;
+    font-size: 20px;
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AbhayaShield</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+<h1>AbhayaShield 🚨</h1>
+<p>Predicting Danger. Securing Evidence. Protecting Lives.</p>
+
+<button onclick="sendSOS()">SOS</button>
+
+<div id="map" style="height: 400px;"></div>
+
+<script>
+var map = L.map('map').setView([28.6139, 77.2090], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+function sendSOS(){
+    fetch("/sos", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            user: "Saina",
+            location: "isolated area",
+            time: new Date().getHours()
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert("SOS Sent\nBlock Hash: " + data.block_hash));
+}
+</script>
+
+</body>
+</html>
